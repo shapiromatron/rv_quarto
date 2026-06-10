@@ -1,0 +1,48 @@
+---
+title: "Hello, Penguins"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+setwd(path.expand("~/dev/rv_quarto"))
+source('.Rprofile')
+```
+
+## Meet the penguins
+
+The `penguins` data contains size measurements for
+penguins from three islands in the Palmer Archipelago,
+Antarctica.
+
+```{r}
+library(tidyverse, quietly = TRUE)
+library(palmerpenguins)
+```
+
+```{r}
+print('hello world!')
+x = c(1, 2, 3)
+```
+
+```{r}
+x * 2
+```
+
+The three species of penguins have quite distinct
+distributions of physical dimensions (@fig-penguins).
+
+```{r}
+#| label: fig-penguins
+#| fig-cap: "Dimensions of penguins across three species."
+#| fig-width: 10
+#| fig-height: 4
+#| warning: false
+penguins |>
+  ggplot(aes(x = flipper_length_mm, y = bill_length_mm)) +
+  geom_point(aes(color = species)) +
+  scale_color_manual(values = c("darkorange", "purple", "cyan4")) +
+  theme_minimal()
+```
